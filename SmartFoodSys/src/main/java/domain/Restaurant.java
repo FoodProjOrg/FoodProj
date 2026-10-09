@@ -9,13 +9,19 @@ public class Restaurant {
     private final String name;
     private boolean open;
     private final List<Menu> menu = new ArrayList<>();
+    private final double maxDeliveryDistance;
+    private final double minimumOrderValue;
 
     
-    public Restaurant(int id , String name , boolean open) {
-    	this.id= id ; 
-    	this.name=name ; 
-    	this.open = open ;
-    }
+    public Restaurant(int id, String name, boolean open,
+            double maxDeliveryDistance, double minimumOrderValue) {
+
+            this.id = id;
+            this.name = name;
+            this.open = open;
+            this.maxDeliveryDistance = maxDeliveryDistance;
+            this.minimumOrderValue = minimumOrderValue;
+}
     
     public int getId() {
    	 
@@ -40,5 +46,13 @@ public class Restaurant {
    
    
    public List<Menu> getMenu() { return Collections.unmodifiableList(menu); }
+   
+   public double getMaxDeliveryDistance() {
+	    return maxDeliveryDistance;
+	}
+
+	public double getMinimumOrderValue() {
+	    return minimumOrderValue;
+	}
 
 }
