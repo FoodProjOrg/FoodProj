@@ -54,5 +54,9 @@ public class Restaurant {
 	public double getMinimumOrderValue() {
 	    return minimumOrderValue;
 	}
+	
+	public void addMenuItem(Menu item) {
+	    menu.add(item);
+	}
 
 }
