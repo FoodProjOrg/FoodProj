@@ -72,4 +72,15 @@ public class OrderTest {
         );
     }
     
+    @Test
+    public void negativeQuantityIsRejected() {
+
+        Menu burger = new Menu(1, "Burger", 20.0, true);
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new OrderItem(burger, -3)
+        );
+    }
+    
 }
