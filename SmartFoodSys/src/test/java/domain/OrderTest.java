@@ -1,0 +1,75 @@
+package domain;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.Arrays;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class OrderTest {
+
+    @Test
+    public void calculateTotalCorrectly() {
+
+        Menu burger = new Menu(1, "Burger", 20.0, true);
+        Menu juice = new Menu(2, "Juice", 5.0, true);
+
+        OrderItem burgerItem = new OrderItem(burger, 2);
+        OrderItem juiceItem = new OrderItem(juice, 1);
+
+        Order order = new Order(
+                1,
+                Arrays.asList(burgerItem, juiceItem)
+        );
+
+        assertEquals(45.0, order.getTotal());
+    }
+    
+    @Test
+    public void newOrderStartsAsPending() {
+
+        Menu burger = new Menu(1, "Burger", 20.0, true);
+        OrderItem burgerItem = new OrderItem(burger, 1);
+
+        Order order = new Order(
+                1,
+                Arrays.asList(burgerItem)
+        );
+
+        assertEquals(OrderStatus.PENDING, order.getStatus());
+    }
+    
+    @Test
+    public void emptyOrderIsRejected() {
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new Order(1, Arrays.asList())
+        );
+    }
+    
+    @Test 
+    public void invalidQuantityIsRejected() {
+    	
+    	Menu burger = new Menu(1, "Burger", 20.0, true);
+    	assertThrows(
+    		IllegalArgumentException.class,
+    		() -> new OrderItem(burger,0)
+    			);
+    }
+    
+    
+    @Test
+    public void unavailableItemIsRejected() {
+
+        Menu burger = new Menu(1, "Burger", 20.0, false);
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new OrderItem(burger, 1)
+        );
+    }
+    
+}
