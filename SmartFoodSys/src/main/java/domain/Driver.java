@@ -1,0 +1,61 @@
+package domain;
+
+public class Driver {
+	private final int id;
+    private final String name;
+    private DriverStatus status;
+    private final double distanceToRestaurant;
+    private final int estimatedDeliveryMinutes;
+
+    public Driver(int id,String name, double distanceToRestaurant, int estimatedDeliveryMinutes) {
+    
+    	   if (name == null || name.trim().isEmpty()) {
+               throw new IllegalArgumentException("Driver name is required");
+           }
+
+           if (distanceToRestaurant < 0) {
+               throw new IllegalArgumentException("Distance cannot be negative");
+           }
+
+           if (estimatedDeliveryMinutes < 0) {
+               throw new IllegalArgumentException("Time cannot be negative");
+           }
+    	
+    	 this.id = id;
+         this.name = name;
+         this.distanceToRestaurant = distanceToRestaurant;
+         this.estimatedDeliveryMinutes = estimatedDeliveryMinutes;
+         this.status = DriverStatus.AVAILABLE;
+    }
+    
+    
+         public int getId() {
+         return id;
+        }
+
+      public String getName() {
+        return name;
+          }
+
+    public DriverStatus getStatus() {
+        return status;
+    }
+
+    public double getDistanceToRestaurant() {
+        return distanceToRestaurant;
+    }
+
+    public int getEstiDeliveryMin() {
+        return estimatedDeliveryMinutes;
+    }
+
+    public boolean isAvailable() {
+        return status == DriverStatus.AVAILABLE;
+    }
+    
+    public void markBusy() {
+        status = DriverStatus.BUSY;
+    }
+    
+    
+}
