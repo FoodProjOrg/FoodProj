@@ -8,6 +8,8 @@ public class Order {
     private OrderStatus status;
     private double total;
     private final int id;
+    
+    private Driver assignedDriver;
 
     public Order(int id, List<OrderItem> items) {
 
@@ -59,6 +61,27 @@ public class Order {
 
         status = OrderStatus.CANCELLED;
     }
+    
+    
+    public Driver getAssignedDriver() {
+        return assignedDriver;
+    }
+    
+    
+    
+    public void assignDriver(Driver driver) {
+    	if(driver == null) {
+    		throw new IllegalArgumentException("Driver cannot be null");
+    	}
+    	
+    	if(!driver.isAvailable()) {
+    		throw new IllegalArgumentException("Driver is not available");	
+    	}
+    	
+    	this.assignedDriver = driver;
+    }
+    
+    
     
     
 }
