@@ -21,7 +21,7 @@ public class DriverAssignService {
         this.selectionStrategy = selectionStrategy;
     }
     
-    List<Driver> drivers = driverRepository.findAll();
+    //List<Driver> drivers = driverRepository.findAll();
    
     
     public Driver assignDriver(Order order) {
@@ -34,7 +34,7 @@ public class DriverAssignService {
                     "Order already has an assigned driver");
         }
 
-        List<Driver> drivers = driverRepository.findAll();
+       List<Driver> drivers = driverRepository.findAll();
 
         Optional<Driver> selectedDriver =
                 selectionStrategy.selectDriver(drivers);
