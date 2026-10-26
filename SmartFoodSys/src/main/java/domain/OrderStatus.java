@@ -1,7 +1,11 @@
 package domain;
 
 public enum OrderStatus {
-	    PENDING,
-	    PREPARING,
-	    CANCELLED
+    PENDING,
+    CONFIRMED,
+    PREPARING,
+    READY,
+    OUT_FOR_DELIVERY,
+    DELIVERED,
+    CANCELLED
 }

@@ -9,22 +9,20 @@ import domain.Order;
 import presistance.DriverRepository;
 
 public class DriverAssignService {
-	
-	private  DriverRepository driverRepository;
-    private DriverSelectionStrategy selectionStrategy = null;
-	
-    
 
-    public DriverAssignService( DriverRepository driverRepository,DriverSelectionStrategy selectionStrategy) {
+    private DriverRepository driverRepository;
+    private DriverSelectionStrategy selectionStrategy;
+
+    public DriverAssignService(
+            DriverRepository driverRepository,
+            DriverSelectionStrategy selectionStrategy) {
 
         this.driverRepository = driverRepository;
         this.selectionStrategy = selectionStrategy;
     }
-    
-    List<Driver> drivers = driverRepository.findAll();
-   
-    
+
     public Driver assignDriver(Order order) {
+
         if (order == null) {
             throw new IllegalArgumentException("Order cannot be null");
         }

@@ -1,6 +1,8 @@
 package domain;
 
 import java.util.List;
+import java.util.ArrayList;
+import observer.OrderObserver;
 
 public class Order {
 
@@ -9,6 +11,8 @@ public class Order {
     private double total;
     private final int id;
     
+    
+    private final List<OrderObserver> observers = new ArrayList<>();
     private Driver assignedDriver;
 
     public Order(int id, List<OrderItem> items) {
@@ -51,6 +55,7 @@ public class Order {
     
     public void startPreparing() {
         status = OrderStatus.PREPARING;
+        notifyObservers("Order status changed to PREPARING");
     }
     
     public void cancel() {
@@ -60,8 +65,18 @@ public class Order {
         }
 
         status = OrderStatus.CANCELLED;
+        notifyObservers("Order status changed to CANCELLED");
     }
     
+    public void markOutForDelivery() {
+        status = OrderStatus.OUT_FOR_DELIVERY;
+        notifyObservers("Your order is out for delivery");
+    }
+    
+    public void markDelivered() {
+        status = OrderStatus.DELIVERED;
+        notifyObservers("Your order has been delivered");
+    }
     
     public Driver getAssignedDriver() {
         return assignedDriver;
@@ -70,18 +85,31 @@ public class Order {
     
     
     public void assignDriver(Driver driver) {
-    	if(driver == null) {
-    		throw new IllegalArgumentException("Driver cannot be null");
-    	}
-    	
-    	if(!driver.isAvailable()) {
-    		throw new IllegalArgumentException("Driver is not available");	
-    	}
-    	
-    	this.assignedDriver = driver;
+
+        if (driver == null) {
+            throw new IllegalArgumentException("Driver cannot be null");
+        }
+
+        if (!driver.isAvailable()) {
+            throw new IllegalArgumentException("Driver is not available");
+        }
+
+        this.assignedDriver = driver;
+
+        notifyObservers(
+            "Driver " + driver.getName() + " assigned to order"
+        );
     }
     
+    public void addObserver(OrderObserver observer) {
+        observers.add(observer);
+    }
     
+    private void notifyObservers(String message) {
+        for (OrderObserver observer : observers) {
+            observer.update(this, message);
+        }
+    }
     
     
 }
