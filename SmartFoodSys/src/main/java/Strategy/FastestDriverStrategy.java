@@ -13,7 +13,7 @@ public class FastestDriverStrategy implements DriverSelectionStrategy{
 		
 		 return drivers.stream()
 	                .filter(Driver::isAvailable)
-	                .min(Comparator.comparingInt(
+	                .min(Comparator.comparingDouble(
 	                        Driver::getEstiDeliveryMin));
 	    }
 	}

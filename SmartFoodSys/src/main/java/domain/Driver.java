@@ -5,9 +5,9 @@ public class Driver {
     private final String name;
     private DriverStatus status;
     private final double distanceToRestaurant;
-    private final int estimatedDeliveryMinutes;
+    private final double estimatedDeliveryMinutes;
 
-    public Driver(int id,String name, double distanceToRestaurant, int estimatedDeliveryMinutes) {
+    public Driver(int id,String name, double distanceToRestaurant, double estimatedDeliveryMinutes) {
     
     	   if (name == null || name.trim().isEmpty()) {
                throw new IllegalArgumentException("Driver name is required");
@@ -45,7 +45,7 @@ public class Driver {
         return distanceToRestaurant;
     }
 
-    public int getEstiDeliveryMin() {
+    public double getEstiDeliveryMin() {
         return estimatedDeliveryMinutes;
     }
 
