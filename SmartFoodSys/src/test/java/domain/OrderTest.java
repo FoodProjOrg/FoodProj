@@ -136,4 +136,42 @@ public class OrderTest {
         });
     }
     
+    @Test
+    void deliveredOrderCannotAssignNewDriver() {
+
+        Menu menu = new Menu(1, "Burger", 10.0, true);
+        OrderItem item = new OrderItem(menu, 1);
+        Order order = new Order(1, Arrays.asList(item));
+
+        order.confirmOrder();
+        order.startPreparing();
+        order.markReady();
+        order.markOutForDelivery();
+        order.markDelivered();
+
+        Driver driver = new Driver(1, "Ahmad", 2.0, 10);
+
+        assertThrows(IllegalStateException.class, () -> {
+            order.assignDriver(driver);
+        });
+    }
+    
+    @Test
+    void deliveredOrderCannotChangePaymentStatus() {
+
+        Menu menu = new Menu(1, "Burger", 10.0, true);
+        OrderItem item = new OrderItem(menu, 1);
+        Order order = new Order(1, Arrays.asList(item));
+
+        order.confirmOrder();
+        order.startPreparing();
+        order.markReady();
+        order.markOutForDelivery();
+        order.markDelivered();
+
+        assertThrows(IllegalStateException.class, () -> {
+            order.setPaymentStatus(PaymentStatus.PAID);
+        });
+    }
+    
 }

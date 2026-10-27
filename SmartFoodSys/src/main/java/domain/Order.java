@@ -14,6 +14,7 @@ public class Order {
 
     private final List<OrderObserver> observers = new ArrayList<>();
     private Driver assignedDriver;
+    private PaymentStatus paymentStatus;
 
     public Order(int id, List<OrderItem> items) {
 
@@ -24,6 +25,7 @@ public class Order {
         this.id = id;
         this.items = items;
         this.status = OrderStatus.PENDING;
+        this.paymentStatus = PaymentStatus.PENDING;
         this.total = calculateTotal();
     }
 
@@ -41,6 +43,23 @@ public class Order {
 
     public int getId() {
         return id;
+    }
+
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+
+        ensureNotDelivered();
+
+        if (paymentStatus == null) {
+            throw new IllegalArgumentException(
+                    "Payment status cannot be null"
+            );
+        }
+
+        this.paymentStatus = paymentStatus;
     }
 
     private double calculateTotal() {
@@ -144,6 +163,8 @@ public class Order {
 
     public void assignDriver(Driver driver) {
 
+        ensureNotDelivered();
+
         if (driver == null) {
             throw new IllegalArgumentException(
                     "Driver cannot be null"
@@ -172,6 +193,15 @@ public class Order {
 
         for (OrderObserver observer : observers) {
             observer.update(this, message);
+        }
+    }
+
+    private void ensureNotDelivered() {
+
+        if (status == OrderStatus.DELIVERED) {
+            throw new IllegalStateException(
+                    "Delivered order cannot be modified"
+            );
         }
     }
 }
