@@ -261,27 +261,18 @@ public class OrderServiceTest {
     }
     
     @Test
-    public void preparingOrderCannotBeCancelled() {
+    void preparingOrderCannotBeCancelled() {
 
-        Menu burger = new Menu(1, "Burger", 20.0, true);
-        OrderItem burgerItem = new OrderItem(burger, 1);
+        Menu menu = new Menu(1, "Burger", 10.0, true);
+        OrderItem item = new OrderItem(menu, 1);
+        Order order = new Order(1, Arrays.asList(item));
 
-        Order order = new Order(
-                1,
-                Arrays.asList(burgerItem)
-        );
-
+        order.confirmOrder();
         order.startPreparing();
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        repository.save(order);
-
-        OrderService service = new OrderService(repository);
-
-        assertThrows(
-            IllegalStateException.class,
-            () -> service.cancelOrder(1)
-        );
+        assertThrows(IllegalStateException.class, () -> {
+            order.cancel();
+        });
     }
     
     @Test

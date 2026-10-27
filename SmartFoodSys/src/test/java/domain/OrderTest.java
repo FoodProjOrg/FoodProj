@@ -83,4 +83,57 @@ public class OrderTest {
         );
     }
     
+    @Test
+    void shouldFollowValidOrderLifecycle() {
+
+        Menu menu = new Menu(1, "Burger", 10.0, true);
+        OrderItem item = new OrderItem(menu, 1);
+        Order order = new Order(1, Arrays.asList(item));
+
+        order.confirmOrder();
+        assertEquals(OrderStatus.CONFIRMED, order.getStatus());
+
+        order.startPreparing();
+        assertEquals(OrderStatus.PREPARING, order.getStatus());
+
+        order.markReady();
+        assertEquals(OrderStatus.READY, order.getStatus());
+
+        order.markOutForDelivery();
+        assertEquals(OrderStatus.OUT_FOR_DELIVERY, order.getStatus());
+
+        order.markDelivered();
+        assertEquals(OrderStatus.DELIVERED, order.getStatus());
+    }
+    
+    @Test
+    void shouldRejectInvalidStatusTransition() {
+
+        Menu menu = new Menu(1, "Burger", 10.0, true);
+        OrderItem item = new OrderItem(menu, 1);
+        Order order = new Order(1, Arrays.asList(item));
+
+        assertThrows(IllegalStateException.class, () -> {
+            order.markReady();
+        });
+    }
+    
+    @Test
+    void deliveredOrderCannotBeModified() {
+
+        Menu menu = new Menu(1, "Burger", 10.0, true);
+        OrderItem item = new OrderItem(menu, 1);
+        Order order = new Order(1, Arrays.asList(item));
+
+        order.confirmOrder();
+        order.startPreparing();
+        order.markReady();
+        order.markOutForDelivery();
+        order.markDelivered();
+
+        assertThrows(IllegalStateException.class, () -> {
+            order.updateStatus(OrderStatus.CONFIRMED);
+        });
+    }
+    
 }
