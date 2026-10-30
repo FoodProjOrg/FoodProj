@@ -21,7 +21,8 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer
+                Role.Customer,
+                "sara@example.com"
         );
 
         repository.save(user);
@@ -42,9 +43,9 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer
+                Role.Customer,
+                "sara@example.com"
         );
-
         repository.save(user);
 
         AuthService authService = new AuthService(repository);
@@ -77,7 +78,8 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer
+                Role.Customer,
+                "sara@example.com"
         );
 
         repository.save(user);
@@ -94,12 +96,12 @@ public class AuthServiceTest {
     public void emptyPasswordIsRejected() {
 
         UserRepository repository = new InMemoryUserRepository();
-
         User user = new User(
                 1,
                 "sara",
                 "1234",
-                Role.Customer
+                Role.Customer,
+                "sara@example.com"
         );
 
         repository.save(user);
@@ -121,7 +123,8 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer
+                Role.Customer,
+                "sara@example.com"
         );
 
         repository.save(user);
@@ -143,9 +146,9 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer
+                Role.Customer,
+                "sara@example.com"
         );
-
         repository.save(user);
 
         AuthService authService = new AuthService(repository);

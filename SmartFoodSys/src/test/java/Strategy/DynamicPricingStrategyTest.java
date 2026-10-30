@@ -93,7 +93,7 @@ class DynamicPricingStrategyTest {
 
 	        assertThrows(
 	                IllegalArgumentException.class,
-	                () -> strategy.CalcPrice(5.0)
+	                () -> strategy.CalcPrice(-5.0)
 	        );
 	    }
 
