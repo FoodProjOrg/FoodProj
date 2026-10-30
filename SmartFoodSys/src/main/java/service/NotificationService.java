@@ -2,5 +2,5 @@ package service;
 
 public interface NotificationService {
 
-    void sendNotification(String message);
+    void sendNotification(String email, String message);
 }
