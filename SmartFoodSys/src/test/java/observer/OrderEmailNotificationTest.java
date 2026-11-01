@@ -43,7 +43,13 @@ public class OrderEmailNotificationTest {
         order.addObserver(observer);
 
         domain.Driver driver =
-                new domain.Driver(1, "Ahmad", 2.0, 10);
+                new domain.Driver(
+                        1,
+                        "Ahmad",
+                        "ahmad@example.com",
+                        2.0,
+                        10
+                );
 
         order.assignDriver(driver);
 
@@ -130,7 +136,7 @@ public class OrderEmailNotificationTest {
                         "Your order has been delivered"
                 );
     }
-    
+
     @Test
     void shouldSendEmailWhenOrderStatusChangesToPreparing() {
 

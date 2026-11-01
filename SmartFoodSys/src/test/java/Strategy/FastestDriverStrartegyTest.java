@@ -12,86 +12,121 @@ import domain.Driver;
 
 class FastestDriverStrartegyTest {
 
-	@Test
-	void selectsFastestAvailableDriverTest() {
-		
-		
-		// Arrange
-        Driver slowDriver = new Driver(1, "Ali", 2.0, 30);
-        Driver fastDriver = new Driver(2, "Ahmed", 8.0, 10);
-        
-        
-        
+    @Test
+    void selectsFastestAvailableDriverTest() {
+
+        // Arrange
+        Driver slowDriver = new Driver(
+                1,
+                "Ali",
+                "ali@example.com",
+                2.0,
+                30
+        );
+
+        Driver fastDriver = new Driver(
+                2,
+                "Ahmed",
+                "ahmed@example.com",
+                8.0,
+                10
+        );
+
         List<Driver> drivers =
                 Arrays.asList(slowDriver, fastDriver);
-       
-        
-        
-        FastestDriverStrategy strategy = new FastestDriverStrategy();
+
+        FastestDriverStrategy strategy =
+                new FastestDriverStrategy();
 
         // Act
         Driver selected = strategy.selectDriver(drivers)
-                .orElseThrow(() -> new AssertionError("Expected an available driver"));
+                .orElseThrow(() ->
+                        new AssertionError(
+                                "Expected an available driver"
+                        )
+                );
 
-        
-        
         // Assert
-        assertEquals(fastDriver.getId(), selected.getId());
-        
-        
-	}
-	
-	 @Test
-	    void ignoresBusyFastestDriver() {
-		 
-		 
-	        Driver busyDriver = new Driver(1, "Ali", 2.0, 5);
-	        Driver availableDriver = new Driver(2, "Ahmed", 8.0, 12);
+        assertEquals(
+                fastDriver.getId(),
+                selected.getId()
+        );
+    }
 
-	        busyDriver.markBusy();
+    @Test
+    void ignoresBusyFastestDriver() {
 
-	        List<Driver> drivers =
-	                Arrays.asList(busyDriver, availableDriver);
+        Driver busyDriver = new Driver(
+                1,
+                "Ali",
+                "ali@example.com",
+                2.0,
+                5
+        );
 
-	        FastestDriverStrategy strategy =
-	                new FastestDriverStrategy();
+        Driver availableDriver = new Driver(
+                2,
+                "Ahmed",
+                "ahmed@example.com",
+                8.0,
+                12
+        );
 
-	        
-	        
-	        
-	        Driver selected = strategy.selectDriver(drivers)
-	                .orElseThrow(() ->
-	                        new AssertionError("Expected an available driver"));
+        busyDriver.markBusy();
 
-	        assertEquals(availableDriver.getId(), selected.getId());
-	    }
-	 
-	 @Test
-	    void returnsEmptyWhenAllDriversAreBusy() {
-		 
-		 
-		 
-	        Driver driver1 = new Driver(1, "Ali", 2.0, 10);
-	        Driver driver2 = new Driver(2, "Ahmed", 4.0, 15);
+        List<Driver> drivers =
+                Arrays.asList(
+                        busyDriver,
+                        availableDriver
+                );
 
-	        driver1.markBusy();
-	        driver2.markBusy();
+        FastestDriverStrategy strategy =
+                new FastestDriverStrategy();
 
-	        List<Driver> drivers = Arrays.asList(driver1, driver2);
+        Driver selected = strategy.selectDriver(drivers)
+                .orElseThrow(() ->
+                        new AssertionError(
+                                "Expected an available driver"
+                        )
+                );
 
-	        FastestDriverStrategy strategy =  new FastestDriverStrategy();
+        assertEquals(
+                availableDriver.getId(),
+                selected.getId()
+        );
+    }
 
-	        
-	        
-	        Optional<Driver> result = strategy.selectDriver(drivers);
+    @Test
+    void returnsEmptyWhenAllDriversAreBusy() {
 
-	        assertTrue(result.isEmpty());
-	    }
-	
-	
-	
-	
-	
-	
+        Driver driver1 = new Driver(
+                1,
+                "Ali",
+                "ali@example.com",
+                2.0,
+                10
+        );
 
+        Driver driver2 = new Driver(
+                2,
+                "Ahmed",
+                "ahmed@example.com",
+                4.0,
+                15
+        );
+
+        driver1.markBusy();
+        driver2.markBusy();
+
+        List<Driver> drivers =
+                Arrays.asList(driver1, driver2);
+
+        FastestDriverStrategy strategy =
+                new FastestDriverStrategy();
+
+        Optional<Driver> result =
+                strategy.selectDriver(drivers);
+
+        assertTrue(result.isEmpty());
+    }
 }
