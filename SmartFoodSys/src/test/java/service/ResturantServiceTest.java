@@ -1,15 +1,15 @@
 package service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import domain.Restaurant;
 import domain.Menu;
+import domain.Restaurant;
 import presistance.InMemoryRestRepository;
 import presistance.ResturantRepository;
 
@@ -21,10 +21,24 @@ public class ResturantServiceTest {
         ResturantRepository repository = new InMemoryRestRepository();
 
         Restaurant openRestaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "burgerhouse@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
         Restaurant closedRestaurant =
-                new Restaurant(2, "Pizza House", false, 10.0, 20.0);
+                new Restaurant(
+                        2,
+                        "Pizza House",
+                        "pizzahouse@example.com",
+                        false,
+                        10.0,
+                        20.0
+                );
 
         repository.save(openRestaurant);
         repository.save(closedRestaurant);
@@ -36,17 +50,31 @@ public class ResturantServiceTest {
         assertEquals(1, result.size());
         assertTrue(result.contains(openRestaurant));
     }
-    
+
     @Test
     public void noClosedRestaurantsAreReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
         Restaurant first =
-                new Restaurant(1, "Burger House", false, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "burgerhouse@example.com",
+                        false,
+                        10.0,
+                        20.0
+                );
 
         Restaurant second =
-                new Restaurant(2, "Pizza House", false, 10.0, 20.0);
+                new Restaurant(
+                        2,
+                        "Pizza House",
+                        "pizzahouse@example.com",
+                        false,
+                        10.0,
+                        20.0
+                );
 
         repository.save(first);
         repository.save(second);
@@ -57,7 +85,7 @@ public class ResturantServiceTest {
 
         assertTrue(result.isEmpty());
     }
-    
+
     @Test
     public void emptyRepositoryReturnsNoRestaurants() {
 
@@ -69,17 +97,31 @@ public class ResturantServiceTest {
 
         assertTrue(result.isEmpty());
     }
-    
+
     @Test
     public void allOpenRestaurantsAreReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
         Restaurant first =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "burgerhouse@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
         Restaurant second =
-                new Restaurant(2, "Pizza House", true, 10.0, 20.0);
+                new Restaurant(
+                        2,
+                        "Pizza House",
+                        "pizzahouse@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
         repository.save(first);
         repository.save(second);
@@ -92,14 +134,21 @@ public class ResturantServiceTest {
         assertTrue(result.contains(first));
         assertTrue(result.contains(second));
     }
-    
+
     @Test
     public void onlyAvailableMenuItemsAreReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "burgerhouse@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
         Menu burger = new Menu(1, "Burger", 20.0, true);
         Menu pizza = new Menu(2, "Pizza", 30.0, false);
@@ -116,14 +165,21 @@ public class ResturantServiceTest {
         assertEquals(1, result.size());
         assertTrue(result.contains(burger));
     }
-    
+
     @Test
     public void menuItemPriceIsReturnedCorrectly() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "burgerhouse@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
         Menu burger = new Menu(1, "Burger", 20.0, true);
 
@@ -136,14 +192,21 @@ public class ResturantServiceTest {
 
         assertEquals(20.0, result.get(0).getPrice());
     }
-    
+
     @Test
     public void unavailableMenuItemsAreNotReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "burgerhouse@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
         Menu burger = new Menu(1, "Burger", 20.0, false);
         Menu pizza = new Menu(2, "Pizza", 30.0, false);
@@ -159,14 +222,21 @@ public class ResturantServiceTest {
 
         assertTrue(result.isEmpty());
     }
-    
+
     @Test
     public void emptyMenuReturnsNoItems() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "burgerhouse@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
         repository.save(restaurant);
 
@@ -176,7 +246,7 @@ public class ResturantServiceTest {
 
         assertTrue(result.isEmpty());
     }
-    
+
     @Test
     public void nonExistingRestaurantMenuIsRejected() {
 

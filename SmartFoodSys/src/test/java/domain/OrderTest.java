@@ -1,12 +1,11 @@
 package domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Arrays;
 
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class OrderTest {
 
@@ -26,7 +25,7 @@ public class OrderTest {
 
         assertEquals(45.0, order.getTotal());
     }
-    
+
     @Test
     public void newOrderStartsAsPending() {
 
@@ -40,7 +39,7 @@ public class OrderTest {
 
         assertEquals(OrderStatus.PENDING, order.getStatus());
     }
-    
+
     @Test
     public void emptyOrderIsRejected() {
 
@@ -49,18 +48,18 @@ public class OrderTest {
             () -> new Order(1, Arrays.asList())
         );
     }
-    
-    @Test 
+
+    @Test
     public void invalidQuantityIsRejected() {
-    	
-    	Menu burger = new Menu(1, "Burger", 20.0, true);
-    	assertThrows(
-    		IllegalArgumentException.class,
-    		() -> new OrderItem(burger,0)
-    			);
+
+        Menu burger = new Menu(1, "Burger", 20.0, true);
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new OrderItem(burger, 0)
+        );
     }
-    
-    
+
     @Test
     public void unavailableItemIsRejected() {
 
@@ -71,7 +70,7 @@ public class OrderTest {
             () -> new OrderItem(burger, 1)
         );
     }
-    
+
     @Test
     public void negativeQuantityIsRejected() {
 
@@ -82,7 +81,7 @@ public class OrderTest {
             () -> new OrderItem(burger, -3)
         );
     }
-    
+
     @Test
     void shouldFollowValidOrderLifecycle() {
 
@@ -105,7 +104,7 @@ public class OrderTest {
         order.markDelivered();
         assertEquals(OrderStatus.DELIVERED, order.getStatus());
     }
-    
+
     @Test
     void shouldRejectInvalidStatusTransition() {
 
@@ -117,7 +116,7 @@ public class OrderTest {
             order.markReady();
         });
     }
-    
+
     @Test
     void deliveredOrderCannotBeModified() {
 
@@ -135,7 +134,7 @@ public class OrderTest {
             order.updateStatus(OrderStatus.CONFIRMED);
         });
     }
-    
+
     @Test
     void deliveredOrderCannotAssignNewDriver() {
 
@@ -149,13 +148,19 @@ public class OrderTest {
         order.markOutForDelivery();
         order.markDelivered();
 
-        Driver driver = new Driver(1, "Ahmad", 2.0, 10);
+        Driver driver = new Driver(
+                1,
+                "Ahmad",
+                "ahmad@example.com",
+                2.0,
+                10
+        );
 
         assertThrows(IllegalStateException.class, () -> {
             order.assignDriver(driver);
         });
     }
-    
+
     @Test
     void deliveredOrderCannotChangePaymentStatus() {
 
@@ -173,5 +178,4 @@ public class OrderTest {
             order.setPaymentStatus(PaymentStatus.PAID);
         });
     }
-    
 }

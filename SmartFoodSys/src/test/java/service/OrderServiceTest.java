@@ -1,18 +1,20 @@
 package service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
 
 import java.util.Arrays;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import domain.Menu;
 import domain.Order;
 import domain.OrderItem;
-import domain.Restaurant;
 import domain.OrderStatus;
+import domain.Restaurant;
+import domain.Role;
+import domain.User;
 import presistance.InMemoryOrderRepository;
 import presistance.OrderRepository;
 
@@ -30,22 +32,47 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         assertThrows(
             IllegalArgumentException.class,
             () -> service.placeOrder(
                     order,
                     restaurant,
+                    customer,
                     15.0,
                     "Nablus"
             )
         );
     }
-    
+
     @Test
     public void orderBelowMinimumValueIsRejected() {
 
@@ -58,22 +85,47 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         assertThrows(
             IllegalArgumentException.class,
             () -> service.placeOrder(
                     order,
                     restaurant,
+                    customer,
                     5.0,
                     "Nablus"
             )
         );
     }
-    
+
     @Test
     public void invalidDeliveryAddressIsRejected() {
 
@@ -86,22 +138,47 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         assertThrows(
             IllegalArgumentException.class,
             () -> service.placeOrder(
                     order,
                     restaurant,
+                    customer,
                     5.0,
                     ""
             )
         );
     }
-    
+
     @Test
     public void validOrderIsAcceptedAndSaved() {
 
@@ -114,21 +191,46 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         service.placeOrder(
                 order,
                 restaurant,
+                customer,
                 5.0,
                 "Nablus"
         );
 
         assertEquals(1, repository.findAll().size());
     }
-    
+
     @Test
     public void orderAtMaximumDeliveryDistanceIsAccepted() {
 
@@ -141,21 +243,46 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         service.placeOrder(
                 order,
                 restaurant,
+                customer,
                 10.0,
                 "Nablus"
         );
 
         assertEquals(1, repository.findAll().size());
     }
-    
+
     @Test
     public void orderAtMinimumValueIsAccepted() {
 
@@ -168,21 +295,46 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         service.placeOrder(
                 order,
                 restaurant,
+                customer,
                 5.0,
                 "Nablus"
         );
 
         assertEquals(1, repository.findAll().size());
     }
-    
+
     @Test
     public void nullDeliveryAddressIsRejected() {
 
@@ -195,22 +347,47 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         assertThrows(
             IllegalArgumentException.class,
             () -> service.placeOrder(
                     order,
                     restaurant,
+                    customer,
                     5.0,
                     null
             )
         );
     }
-    
+
     @Test
     public void blankDeliveryAddressIsRejected() {
 
@@ -223,22 +400,47 @@ public class OrderServiceTest {
         );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         assertThrows(
             IllegalArgumentException.class,
             () -> service.placeOrder(
                     order,
                     restaurant,
+                    customer,
                     5.0,
                     "   "
             )
         );
     }
-    
+
     @Test
     public void pendingOrderCanBeCancelled() {
 
@@ -250,70 +452,129 @@ public class OrderServiceTest {
                 Arrays.asList(burgerItem)
         );
 
-        OrderRepository repository = new InMemoryOrderRepository();
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
         repository.save(order);
 
-        OrderService service = new OrderService(repository);
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         service.cancelOrder(1);
 
-        assertEquals(OrderStatus.CANCELLED, order.getStatus());
+        assertEquals(
+                OrderStatus.CANCELLED,
+                order.getStatus()
+        );
     }
-    
+
     @Test
     void preparingOrderCannotBeCancelled() {
 
-        Menu menu = new Menu(1, "Burger", 10.0, true);
-        OrderItem item = new OrderItem(menu, 1);
-        Order order = new Order(1, Arrays.asList(item));
+        Menu menu =
+                new Menu(1, "Burger", 10.0, true);
+
+        OrderItem item =
+                new OrderItem(menu, 1);
+
+        Order order =
+                new Order(1, Arrays.asList(item));
 
         order.confirmOrder();
         order.startPreparing();
 
-        assertThrows(IllegalStateException.class, () -> {
-            order.cancel();
-        });
+        assertThrows(
+                IllegalStateException.class,
+                () -> order.cancel()
+        );
     }
-    
+
     @Test
     public void cancellingNonExistingOrderIsRejected() {
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         assertThrows(
             IllegalArgumentException.class,
             () -> service.cancelOrder(999)
         );
     }
-    
+
     @Test
     public void rejectedOrderIsNotSaved() {
 
-        Menu burger = new Menu(1, "Burger", 20.0, true);
-        OrderItem burgerItem = new OrderItem(burger, 2);
+        Menu burger =
+                new Menu(1, "Burger", 20.0, true);
 
-        Order order = new Order(
-                1,
-                Arrays.asList(burgerItem)
-        );
+        OrderItem burgerItem =
+                new OrderItem(burger, 2);
+
+        Order order =
+                new Order(
+                        1,
+                        Arrays.asList(burgerItem)
+                );
 
         Restaurant restaurant =
-                new Restaurant(1, "Burger House", true, 10.0, 20.0);
+                new Restaurant(
+                        1,
+                        "Burger House",
+                        "restaurant@example.com",
+                        true,
+                        10.0,
+                        20.0
+                );
 
-        OrderRepository repository = new InMemoryOrderRepository();
-        OrderService service = new OrderService(repository);
+        User customer = new User(
+                1,
+                "sara",
+                "1234",
+                Role.Customer,
+                "sara@example.com"
+        );
+
+        OrderRepository repository =
+                new InMemoryOrderRepository();
+
+        NotificationService notificationService =
+                mock(NotificationService.class);
+
+        OrderService service =
+                new OrderService(
+                        repository,
+                        notificationService
+                );
 
         assertThrows(
             IllegalArgumentException.class,
             () -> service.placeOrder(
                     order,
                     restaurant,
+                    customer,
                     15.0,
                     "Nablus"
             )
         );
 
-        assertEquals(0, repository.findAll().size());
+        assertEquals(
+                0,
+                repository.findAll().size()
+        );
     }
 }
