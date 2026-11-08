@@ -31,7 +31,7 @@ class DriverTypesTest {
     }
 
 
-    // ---------- MotorcycleDriver Tests ----------
+   
 
     @Test
     void motorcycleDriverShouldAcceptMediumDistance() {
@@ -50,7 +50,6 @@ class DriverTypesTest {
     }
 
 
-    // ---------- CarDriver Tests ----------
 
     @Test
     void carDriverShouldAcceptLargeOrderWithinCapacity() {
@@ -77,7 +76,6 @@ class DriverTypesTest {
     }
 
 
-    // ---------- ElectricVehicleDriver Tests ----------
 
     @Test
     void electricVehicleShouldAcceptDeliveryWithinBatteryRange() {
