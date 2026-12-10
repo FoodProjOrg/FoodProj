@@ -1,3 +1,4 @@
+
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
@@ -16,74 +17,73 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
-		 <sonar.organization>foodprojorg</sonar.organization>
-		<sonar.coverage.jacoco.xmlReportPaths>
-    ${project.basedir}/target/site/jacoco/jacoco.xml
-</sonar.coverage.jacoco.xmlReportPaths>
+
+        <sonar.organization>foodprojorg</sonar.organization>
+
+        <sonar.coverage.jacoco.xmlReportPaths>
+            ${project.basedir}/target/site/jacoco/jacoco.xml
+        </sonar.coverage.jacoco.xmlReportPaths>
     </properties>
-<build>
-	<plugins>
-	<plugin>
-    <groupId>org.jacoco</groupId>
-    <artifactId>jacoco-maven-plugin</artifactId>
-    <version>0.8.13</version>
 
-    <executions>
-        <execution>
-            <id>prepare-agent</id>
-            <goals>
-                <goal>prepare-agent</goal>
-            </goals>
-        </execution>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.13</version>
 
-        <execution>
-            <id>generate-report</id>
-            <phase>verify</phase>
-            <goals>
-                <goal>report</goal>
-            </goals>
-            <configuration>
-                <formats>
-                    <format>XML</format>
-                    <format>HTML</format>
-                </formats>
-            </configuration>
-        </execution>
-    </executions>
-</plugin>
-	</plugins>
-</build>	
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+
+                    <execution>
+                        <id>generate-report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                        <configuration>
+                            <formats>
+                                <format>XML</format>
+                                <format>HTML</format>
+                            </formats>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 
     <dependencies>
-
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.10.2</version>
             <scope>test</scope>
         </dependency>
-        
+
         <dependency>
-   			 <groupId>org.mockito</groupId>
-   			 <artifactId>mockito-core</artifactId>
-   			 <version>4.11.0</version>
-    		 <scope>test</scope>
-	    </dependency>
-	    
-	    <dependency>
-    	  <groupId>com.sun.mail</groupId>
-   		  <artifactId>jakarta.mail</artifactId>
-  		  <version>2.0.1</version>
-		</dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>4.11.0</version>
+            <scope>test</scope>
+        </dependency>
 
-		<dependency>
-   		 <groupId>io.github.cdimascio</groupId>
-  		  <artifactId>java-dotenv</artifactId>
-   		 <version>5.2.2</version>
-		</dependency>
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>jakarta.mail</artifactId>
+            <version>2.0.1</version>
+        </dependency>
 
+        <dependency>
+            <groupId>io.github.cdimascio</groupId>
+            <artifactId>java-dotenv</artifactId>
+            <version>5.2.2</version>
+        </dependency>
     </dependencies>
-
-	
 
 </project>
