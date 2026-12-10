@@ -35,5 +35,5 @@ jobs:
         working-directory: SmartFoodSys
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=FoodProjOrg_FoodProj
+       run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
 
