@@ -1,13 +1,13 @@
 package SoftwareProj.SmartFoodSys;
 
-/**
- * Hello world!
- *
- */
-public class App 
-{
-    public static void main( String[] args )
-    {
-        System.out.println( "Hello World!" );
+import presentation.ConsoleUI;
+
+public class App {
+
+    public static void main(String[] args) {
+
+        ConsoleUI console = new ConsoleUI();
+        console.start();
+
     }
 }

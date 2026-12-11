@@ -36,12 +36,13 @@ public class OrderPricingservice {
 
 	    if (order == null) {
 	        throw new IllegalArgumentException(
-	                "Order cannot be null");
+	                "Order cannot be null"
+	        );
 	    }
 
 	    double deliveryCost = calculateDeliveryCost(distanceKm);
 
-	    return order.getTotal() + deliveryCost;
+	    return order.getFinalTotal() + deliveryCost;
 	}
 	
 	
