@@ -40,6 +40,9 @@ public class Order {
     public double getTotal() {
         return total;
     }
+    public double getFinalTotal() {
+        return getTotal();
+    }
 
     public int getId() {
         return id;
