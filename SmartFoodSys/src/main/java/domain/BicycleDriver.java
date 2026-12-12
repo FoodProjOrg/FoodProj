@@ -2,7 +2,7 @@ package domain;
 
 public class BicycleDriver extends Driver {
 
-    private static final double maxDelvDistanceKM= 5.0;
+    private static final double MAX_DELV_DISTANCE_KM = 5.0;
     
     public BicycleDriver(int id, String name, String email,
             double distanceToRestaurant,
@@ -15,7 +15,7 @@ public class BicycleDriver extends Driver {
     
     public boolean canHandleDelivery(double deliveryDistanceKm) {
         return deliveryDistanceKm >= 0
-                && deliveryDistanceKm <= maxDelvDistanceKM;
+                && deliveryDistanceKm <= MAX_DELV_DISTANCE_KM ;
     }
  
     

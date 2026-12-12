@@ -21,7 +21,7 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -43,7 +43,7 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
         repository.save(user);
@@ -78,7 +78,7 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -100,7 +100,7 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -123,7 +123,7 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -146,7 +146,7 @@ public class AuthServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
         repository.save(user);

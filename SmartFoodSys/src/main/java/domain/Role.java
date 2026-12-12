@@ -1,6 +1,7 @@
 package domain;
 
 public enum Role {
-	 Customer, Manager 
+	 CUSTOMER, 
+	 MANAGER 
 
 }

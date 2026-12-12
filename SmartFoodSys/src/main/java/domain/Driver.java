@@ -45,7 +45,7 @@ public class Driver {
         this.email = email;
         this.distanceToRestaurant = distanceToRestaurant;
         this.estimatedDeliveryMinutes = estimatedDeliveryMinutes;
-        this.status = DriverStatus.Available;
+        this.status = DriverStatus.AVAILABLE;
     }
 
     public int getId() {
@@ -73,10 +73,10 @@ public class Driver {
     }
 
     public boolean isAvailable() {
-        return status == DriverStatus.Available;
+        return status == DriverStatus.AVAILABLE;
     }
 
     public void markBusy() {
-        status = DriverStatus.Busy;
+        status = DriverStatus.BUSY;
     }
 }

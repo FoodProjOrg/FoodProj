@@ -53,6 +53,8 @@ public class ConsoleUI {
     private final AuthService authService = new AuthService(userRepository);
     private final ResturantService restaurantService = new ResturantService(restaurantRepository);
     private static final String ORDER_ID_PROMPT = "Order ID: ";
+    private static final String CHOICE_PROMPT = "Choice: ";
+    
     
     // Console demo: no real email is sent.
     private final NotificationService notificationService =
@@ -87,8 +89,8 @@ public class ConsoleUI {
     }
 
     private void initializeUsers() {
-        userRepository.save(new User(1, "sara", "1234", Role.Customer, "sara@example.com"));
-        userRepository.save(new User(2, "admin", "admin123", Role.Manager, "admin@example.com"));
+        userRepository.save(new User(1, "sara", "1234", Role.CUSTOMER, "sara@example.com"));
+        userRepository.save(new User(2, "admin", "admin123", Role.MANAGER, "admin@example.com"));
     }
 
     private void initializeRestaurants() {
@@ -123,11 +125,11 @@ public class ConsoleUI {
             System.out.println("==================================");
             System.out.println("1. Login");
             System.out.println("0. Exit");
-            String choice = readText("Choice: ");
-            switch (choice) {
+            String CHOICE_PROMPT = readText("CHOICE_PROMPT: ");
+            switch (CHOICE_PROMPT) {
                 case "1": login(); break;
                 case "0": System.out.println("Goodbye!"); running = false; break;
-                default: System.out.println("Invalid choice.");
+                default: System.out.println("Invalid CHOICE_PROMPT.");
             }
         }
     }
@@ -139,9 +141,9 @@ public class ConsoleUI {
         try {
             User user = authService.login(username, password);
             System.out.println("Welcome, " + user.getUsername() + "!");
-            if (user.getRole() == Role.Customer) {
+            if (user.getRole() == Role.CUSTOMER) {
                 customerMenu(user);
-            } else if (user.getRole() == Role.Manager) {
+            } else if (user.getRole() == Role.MANAGER) {
                 managerMenu();
             }
         } catch (AuthenticationException e) {
@@ -161,8 +163,8 @@ public class ConsoleUI {
             System.out.println("6. Cancel Order");
             System.out.println("7. Pay for Order");
             System.out.println("0. Logout");
-            String choice = readText("Choice: ");
-            switch (choice) {
+            String CHOICE_PROMPT = readText("CHOICE_PROMPT: ");
+            switch (CHOICE_PROMPT) {
                 case "1": viewRestaurants(); break;
                 case "2": viewRestaurantMenu(); break;
                 case "3": placeOrder(customer); break;
@@ -171,7 +173,7 @@ public class ConsoleUI {
                 case "6": cancelOrder(customer); break;
                 case "7": payOrder(customer); break;
                 case "0": System.out.println("Logged out."); return;
-                default: System.out.println("Invalid choice.");
+                default: System.out.println("Invalid CHOICE_PROMPT.");
             }
             pause();
         }
@@ -186,15 +188,15 @@ public class ConsoleUI {
             System.out.println("4. Update Order Status");
             System.out.println("5. View Restaurants");
             System.out.println("0. Logout");
-            String choice = readText("Choice: ");
-            switch (choice) {
+            String CHOICE_PROMPT = readText("CHOICE_PROMPT: ");
+            switch (CHOICE_PROMPT) {
                 case "1": viewAllOrders(); break;
                 case "2": viewDrivers(); break;
                 case "3": assignDriver(); break;
                 case "4": updateOrderStatus(); break;
                 case "5": viewRestaurants(); break;
                 case "0": System.out.println("Logged out."); return;
-                default: System.out.println("Invalid choice.");
+                default: System.out.println("Invalid CHOICE_PROMPT.");
             }
             pause();
         }

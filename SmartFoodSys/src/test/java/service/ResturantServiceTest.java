@@ -16,7 +16,7 @@ import presistance.ResturantRepository;
 public class ResturantServiceTest {
 
     @Test
-    public void onlyOpenRestaurantsAreReturned() {
+     void onlyOpenRestaurantsAreReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
@@ -52,7 +52,7 @@ public class ResturantServiceTest {
     }
 
     @Test
-    public void noClosedRestaurantsAreReturned() {
+     void noClosedRestaurantsAreReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
@@ -99,7 +99,7 @@ public class ResturantServiceTest {
     }
 
     @Test
-    public void allOpenRestaurantsAreReturned() {
+     void allOpenRestaurantsAreReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
@@ -136,7 +136,7 @@ public class ResturantServiceTest {
     }
 
     @Test
-    public void onlyAvailableMenuItemsAreReturned() {
+     void onlyAvailableMenuItemsAreReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
@@ -167,7 +167,7 @@ public class ResturantServiceTest {
     }
 
     @Test
-    public void menuItemPriceIsReturnedCorrectly() {
+     void menuItemPriceIsReturnedCorrectly() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
@@ -194,7 +194,7 @@ public class ResturantServiceTest {
     }
 
     @Test
-    public void unavailableMenuItemsAreNotReturned() {
+     void unavailableMenuItemsAreNotReturned() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
@@ -224,7 +224,7 @@ public class ResturantServiceTest {
     }
 
     @Test
-    public void emptyMenuReturnsNoItems() {
+     void emptyMenuReturnsNoItems() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 
@@ -248,7 +248,7 @@ public class ResturantServiceTest {
     }
 
     @Test
-    public void nonExistingRestaurantMenuIsRejected() {
+    void nonExistingRestaurantMenuIsRejected() {
 
         ResturantRepository repository = new InMemoryRestRepository();
 

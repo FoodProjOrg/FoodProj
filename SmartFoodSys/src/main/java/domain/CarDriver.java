@@ -2,7 +2,7 @@ package domain;
 
 public class CarDriver extends Driver {
 	
-	 private static final int maxOrderItems = 20;
+	 private static final int MAX_ORDER_ITEMS  = 20;
 
 	    public CarDriver(int id, String name, String email,
 	                     double distanceToRestaurant,
@@ -14,7 +14,7 @@ public class CarDriver extends Driver {
 
 	    public boolean canHandleOrder(int numberOfItems) {
 	        return numberOfItems > 0
-	                && numberOfItems <= maxOrderItems;
+	                && numberOfItems <= MAX_ORDER_ITEMS ;
 	    }
 	
 

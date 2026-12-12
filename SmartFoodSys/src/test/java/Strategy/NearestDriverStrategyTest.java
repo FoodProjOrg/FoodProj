@@ -68,7 +68,7 @@ class NearestDriverStrategyTest {
         );
 
         assertEquals(
-                DriverStatus.Available,
+                DriverStatus.AVAILABLE,
                 selected.getStatus()
         );
     }

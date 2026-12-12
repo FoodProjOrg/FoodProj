@@ -45,7 +45,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -98,7 +98,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -151,7 +151,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -204,7 +204,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -256,7 +256,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -308,7 +308,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -360,7 +360,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -413,7 +413,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 
@@ -545,7 +545,7 @@ public class OrderServiceTest {
                 1,
                 "sara",
                 "1234",
-                Role.Customer,
+                Role.CUSTOMER,
                 "sara@example.com"
         );
 

@@ -14,6 +14,5 @@ public interface DriverRepository {
 
     List<Driver> findAll();
 
-	//<Driver> findAll();
     
 }
