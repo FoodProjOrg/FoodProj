@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.io.InputStream;
-import java.util.logging.Logger;
 
 import Strategy.DeliveryDistanceBasedDistanceStrategy;
 import Strategy.NearestDriverStrartegy;
@@ -56,12 +55,12 @@ public class ConsoleUI {
     private final ResturantService restaurantService = new ResturantService(restaurantRepository);
     private static final String ORDER_ID_PROMPT = "Order ID: ";
     private static final String CHOICE_PROMPT = "Choice: ";
-    private static final Logger LOGGER =
-            Logger.getLogger(ConsoleUI.class.getName()); 
+    
     
     // Console demo: no real email is sent.
+ // Console demo: no real email is sent.
     private final NotificationService notificationService =
-            (email, message) -> LOGGER.info(
+            (email, message) -> System.out.println(
                     "[Notification to " + email + "] " + message);
 
     private final OrderService orderService = new OrderService(orderRepository, notificationService);
