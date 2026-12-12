@@ -52,7 +52,8 @@ public class ConsoleUI {
     private final DriverRepository driverRepository = new InMemDriverRepository();
     private final AuthService authService = new AuthService(userRepository);
     private final ResturantService restaurantService = new ResturantService(restaurantRepository);
-
+    private static final String ORDER_ID_PROMPT = "Order ID: ";
+    
     // Console demo: no real email is sent.
     private final NotificationService notificationService =
             (email, message) -> System.out.println("[Notification to " + email + "] " + message);
@@ -330,7 +331,7 @@ public class ConsoleUI {
 
     private void printOrder(Order order) {
         System.out.println("----------------------------");
-        System.out.println("Order ID: " + order.getId());
+        System.out.println("ORDER_ID_PROMPT: " + order.getId());
         System.out.println("Type: " + order.getClass().getSimpleName());
         System.out.println("Status: " + order.getStatus());
         System.out.println("Items:");
@@ -392,7 +393,7 @@ public class ConsoleUI {
 
     private void trackOrder(User customer) {
         try {
-            printOrder(findCustomerOrder(customer, readInt("Order ID: ")));
+            printOrder(findCustomerOrder(customer, readInt("ORDER_ID_PROMPT: ")));
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
@@ -400,7 +401,7 @@ public class ConsoleUI {
 
     private void cancelOrder(User customer) {
         try {
-            int id = readInt("Order ID to cancel: ");
+            int id = readInt("ORDER_ID_PROMPT to cancel: ");
             findCustomerOrder(customer, id);
             orderService.cancelOrder(id);
             System.out.println("Order cancelled successfully.");
@@ -411,7 +412,7 @@ public class ConsoleUI {
 
     private void payOrder(User customer) {
         try {
-            int id = readInt("Order ID to pay: ");
+            int id = readInt("ORDER_ID_PROMPT to pay: ");
             Order order = findCustomerOrder(customer, id);
             if (order.getStatus() == OrderStatus.CANCELLED) {
                 System.out.println("Cannot pay a cancelled order.");
@@ -456,7 +457,7 @@ public class ConsoleUI {
 
     private void assignDriver() {
         try {
-            Order order = findOrder(readInt("Order ID: "));
+            Order order = findOrder(readInt("ORDER_ID_PROMPT: "));
             if (order.getStatus() == OrderStatus.CANCELLED
                     || order.getStatus() == OrderStatus.DELIVERED) {
                 System.out.println("Cannot assign a driver to this order.");
@@ -471,7 +472,7 @@ public class ConsoleUI {
 
     private void updateOrderStatus() {
         try {
-            Order order = findOrder(readInt("Order ID: "));
+            Order order = findOrder(readInt("ORDER_ID_PROMPT: "));
             System.out.println("Current Status: " + order.getStatus());
             switch (order.getStatus()) {
                 case PENDING: order.confirmOrder(); break;

@@ -9,7 +9,7 @@ public class Order {
 
     private final List<OrderItem> items;
     private OrderStatus status;
-    private double total;
+    private final double total;
     private final int id;
 
     private final List<OrderObserver> observers = new ArrayList<>();

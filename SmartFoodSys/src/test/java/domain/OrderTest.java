@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 public class OrderTest {
 
     @Test
-    public void calculateTotalCorrectly() {
+     void calculateTotalCorrectly() {
 
         Menu burger = new Menu(1, "Burger", 20.0, true);
         Menu juice = new Menu(2, "Juice", 5.0, true);
@@ -27,7 +27,7 @@ public class OrderTest {
     }
 
     @Test
-    public void newOrderStartsAsPending() {
+     void newOrderStartsAsPending() {
 
         Menu burger = new Menu(1, "Burger", 20.0, true);
         OrderItem burgerItem = new OrderItem(burger, 1);
@@ -41,7 +41,7 @@ public class OrderTest {
     }
 
     @Test
-    public void emptyOrderIsRejected() {
+     void emptyOrderIsRejected() {
 
         assertThrows(
             IllegalArgumentException.class,
@@ -50,7 +50,7 @@ public class OrderTest {
     }
 
     @Test
-    public void invalidQuantityIsRejected() {
+     void invalidQuantityIsRejected() {
 
         Menu burger = new Menu(1, "Burger", 20.0, true);
 
@@ -61,7 +61,7 @@ public class OrderTest {
     }
 
     @Test
-    public void unavailableItemIsRejected() {
+     void unavailableItemIsRejected() {
 
         Menu burger = new Menu(1, "Burger", 20.0, false);
 
