@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.io.InputStream;
+import java.util.logging.Logger;
 
 import Strategy.DeliveryDistanceBasedDistanceStrategy;
 import Strategy.NearestDriverStrartegy;
@@ -43,6 +44,7 @@ import service.OrderService;
 import service.ResturantService;
 import time.SystemTimeProvider;
 
+@SuppressWarnings("java:S106")
 public class ConsoleUI {
 
     private final Scanner scanner;
@@ -54,11 +56,13 @@ public class ConsoleUI {
     private final ResturantService restaurantService = new ResturantService(restaurantRepository);
     private static final String ORDER_ID_PROMPT = "Order ID: ";
     private static final String CHOICE_PROMPT = "Choice: ";
-    
+    private static final Logger LOGGER =
+            Logger.getLogger(ConsoleUI.class.getName()); 
     
     // Console demo: no real email is sent.
     private final NotificationService notificationService =
-            (email, message) -> System.out.println("[Notification to " + email + "] " + message);
+            (email, message) -> LOGGER.info(
+                    "[Notification to " + email + "] " + message);
 
     private final OrderService orderService = new OrderService(orderRepository, notificationService);
     private final OrderPaymentService paymentService = new OrderPaymentService(new CashPaymentService());
@@ -286,28 +290,30 @@ private void placeOrder(User customer) {
 }
 
 
+
 private List<OrderItem> collectOrderItems(List<Menu> menu) {
     List<OrderItem> items = new ArrayList<>();
 
-    while (true) {
-        int itemId = readInt("Item ID (0 to finish): ");
+    int itemId;
 
-        if (itemId == 0) {
-            break;
+    do {
+        itemId = readInt("Item ID (0 to finish): ");
+
+        if (itemId != 0) {
+            Menu selected = findMenuItem(menu, itemId);
+
+            if (selected == null) {
+                System.out.println("Invalid item.");
+            } else {
+                addOrderItem(items, selected);
+            }
         }
 
-        Menu selected = findMenuItem(menu, itemId);
-
-        if (selected == null) {
-            System.out.println("Invalid item.");
-            continue;
-        }
-
-        addOrderItem(items, selected);
-    }
+    } while (itemId != 0);
 
     return items;
 }
+
 
 
 
@@ -410,7 +416,7 @@ private void saveOrder(
 
     private void printOrder(Order order) {
         System.out.println("----------------------------");
-        System.out.println("Order ID: " + order.getId());
+        System.out.println(ORDER_ID_PROMPT + order.getId());
         System.out.println("Type: " + order.getClass().getSimpleName());
         System.out.println("Status: " + order.getStatus());
         System.out.println("Items:");
