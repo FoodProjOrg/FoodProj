@@ -125,11 +125,11 @@ public class ConsoleUI {
             System.out.println("==================================");
             System.out.println("1. Login");
             System.out.println("0. Exit");
-            String CHOICE_PROMPT = readText("CHOICE_PROMPT: ");
-            switch (CHOICE_PROMPT) {
+            String choice = readText(CHOICE_PROMPT);
+            switch (choice) {
                 case "1": login(); break;
                 case "0": System.out.println("Goodbye!"); running = false; break;
-                default: System.out.println("Invalid CHOICE_PROMPT.");
+                default: System.out.println("Invalid choice.");
             }
         }
     }
@@ -163,8 +163,8 @@ public class ConsoleUI {
             System.out.println("6. Cancel Order");
             System.out.println("7. Pay for Order");
             System.out.println("0. Logout");
-            String CHOICE_PROMPT = readText("CHOICE_PROMPT: ");
-            switch (CHOICE_PROMPT) {
+            String choice = readText(CHOICE_PROMPT);
+            switch (choice) {
                 case "1": viewRestaurants(); break;
                 case "2": viewRestaurantMenu(); break;
                 case "3": placeOrder(customer); break;
@@ -173,7 +173,7 @@ public class ConsoleUI {
                 case "6": cancelOrder(customer); break;
                 case "7": payOrder(customer); break;
                 case "0": System.out.println("Logged out."); return;
-                default: System.out.println("Invalid CHOICE_PROMPT.");
+                default: System.out.println("Invalid choice");
             }
             pause();
         }
@@ -188,15 +188,15 @@ public class ConsoleUI {
             System.out.println("4. Update Order Status");
             System.out.println("5. View Restaurants");
             System.out.println("0. Logout");
-            String CHOICE_PROMPT = readText("CHOICE_PROMPT: ");
-            switch (CHOICE_PROMPT) {
+            String choice = readText(CHOICE_PROMPT);
+            switch (choice) {
                 case "1": viewAllOrders(); break;
                 case "2": viewDrivers(); break;
                 case "3": assignDriver(); break;
                 case "4": updateOrderStatus(); break;
                 case "5": viewRestaurants(); break;
                 case "0": System.out.println("Logged out."); return;
-                default: System.out.println("Invalid CHOICE_PROMPT.");
+                default: System.out.println("Invalid choice");
             }
             pause();
         }
@@ -333,7 +333,7 @@ public class ConsoleUI {
 
     private void printOrder(Order order) {
         System.out.println("----------------------------");
-        System.out.println("ORDER_ID_PROMPT: " + order.getId());
+        System.out.println("Order ID: " + order.getId());
         System.out.println("Type: " + order.getClass().getSimpleName());
         System.out.println("Status: " + order.getStatus());
         System.out.println("Items:");
@@ -395,7 +395,7 @@ public class ConsoleUI {
 
     private void trackOrder(User customer) {
         try {
-            printOrder(findCustomerOrder(customer, readInt("ORDER_ID_PROMPT: ")));
+            printOrder(findCustomerOrder(customer, readInt(ORDER_ID_PROMPT)));
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
@@ -403,7 +403,7 @@ public class ConsoleUI {
 
     private void cancelOrder(User customer) {
         try {
-            int id = readInt("ORDER_ID_PROMPT to cancel: ");
+            int id = readInt(ORDER_ID_PROMPT + "to cancel: ");
             findCustomerOrder(customer, id);
             orderService.cancelOrder(id);
             System.out.println("Order cancelled successfully.");
@@ -414,7 +414,7 @@ public class ConsoleUI {
 
     private void payOrder(User customer) {
         try {
-            int id = readInt("ORDER_ID_PROMPT to pay: ");
+            int id = readInt(ORDER_ID_PROMPT + "to pay: ");
             Order order = findCustomerOrder(customer, id);
             if (order.getStatus() == OrderStatus.CANCELLED) {
                 System.out.println("Cannot pay a cancelled order.");
@@ -459,7 +459,7 @@ public class ConsoleUI {
 
     private void assignDriver() {
         try {
-            Order order = findOrder(readInt("ORDER_ID_PROMPT: "));
+            Order order = findOrder(readInt(ORDER_ID_PROMPT));
             if (order.getStatus() == OrderStatus.CANCELLED
                     || order.getStatus() == OrderStatus.DELIVERED) {
                 System.out.println("Cannot assign a driver to this order.");
@@ -474,7 +474,7 @@ public class ConsoleUI {
 
     private void updateOrderStatus() {
         try {
-            Order order = findOrder(readInt("ORDER_ID_PROMPT: "));
+            Order order = findOrder(readInt(ORDER_ID_PROMPT));
             System.out.println("Current Status: " + order.getStatus());
             switch (order.getStatus()) {
                 case PENDING: order.confirmOrder(); break;
