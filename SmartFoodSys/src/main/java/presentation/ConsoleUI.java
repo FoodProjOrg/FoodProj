@@ -246,90 +246,167 @@ public class ConsoleUI {
         }
     }
 
-    private void placeOrder(User customer) {
-        System.out.println("\n---------- PLACE ORDER ----------");
-        try {
-            Restaurant restaurant = selectRestaurant();
-            List<Menu> menu = printMenu(restaurant);
-            if (menu.isEmpty()) {
-                return;
-            }
-            List<OrderItem> items = new ArrayList<>();
-            while (true) {
-                int itemId = readInt("Item ID (0 to finish): ");
-                if (itemId == 0) {
-                    break;
-                }
-                Menu selected = null;
-                for (Menu item : menu) {
-                    if (item.getId() == itemId) {
-                        selected = item;
-                        break;
-                    }
-                }
-                if (selected == null) {
-                    System.out.println("Invalid item.");
-                    continue;
-                }
-                int quantity = readInt("Quantity: ");
-                try {
-                    items.add(new OrderItem(selected, quantity));
-                    System.out.println("Item added.");
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
-                }
-            }
-            if (items.isEmpty()) {
-                System.out.println("No items selected.");
-                return;
-            }
 
-            System.out.println("\n1. Standard");
-            System.out.println("2. Express");
-            System.out.println("3. Scheduled");
-            int type = readInt("Order type: ");
-            Order order;
-            switch (type) {
-                case 1:
-                    order = new StandardOrder(nextOrderId, items);
-                    break;
-                case 2:
-                    order = new ExpressOrder(nextOrderId, items, 5.0);
-                    break;
-                case 3:
-                    String input = readText("Date (yyyy-MM-dd HH:mm): ");
-                    LocalDateTime scheduled = LocalDateTime.parse(input,
-                            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
-                    order = new ScheduledOrder(nextOrderId, items, scheduled, new SystemTimeProvider());
-                    break;
-                default:
-                    System.out.println("Invalid order type.");
-                    return;
-            }
+private void placeOrder(User customer) {
+    System.out.println("\n---------- PLACE ORDER ----------");
 
-            double distance = readDouble("Distance (km): ");
-            if (distance < 0) {
-                throw new IllegalArgumentException("Distance cannot be negative.");
-            }
-            String address = readText("Delivery address: ");
+    try {
+        Restaurant restaurant = selectRestaurant();
+        List<Menu> menu = printMenu(restaurant);
 
-            // Validate and save before storing the calculated invoice.
-            orderService.placeOrder(order, restaurant, customer, distance, address);
-            double deliveryFee = pricingService.calculateDeliveryCost(distance);
-            double finalBill = pricingService.calculateFinalBill(order, distance);
-            orderOwners.put(order.getId(), customer.getId());
-            deliveryCosts.put(order.getId(), deliveryFee);
-            finalBills.put(order.getId(), finalBill);
-            nextOrderId++;
-            System.out.println("\nORDER PLACED SUCCESSFULLY!");
-            printOrder(order);
+        if (menu.isEmpty()) {
+            return;
+        }
 
-        } catch (DateTimeParseException e) {
-            System.out.println("Invalid date. Use yyyy-MM-dd HH:mm");
-        } catch (IllegalArgumentException | IllegalStateException e) {
-            System.out.println("Order rejected: " + e.getMessage());
+        List<OrderItem> items = collectOrderItems(menu);
+
+        if (items.isEmpty()) {
+            System.out.println("No items selected.");
+            return;
+        }
+
+        Order order = createOrder(items);
+
+        if (order == null) {
+            return;
+        }
+
+        double distance = readDouble("Distance (km): ");
+        validateDistance(distance);
+
+        String address = readText("Delivery address: ");
+
+        saveOrder(order, restaurant, customer, distance, address);
+
+    } catch (DateTimeParseException e) {
+        System.out.println("Invalid date. Use yyyy-MM-dd HH:mm");
+    } catch (IllegalArgumentException | IllegalStateException e) {
+        System.out.println("Order rejected: " + e.getMessage());
+    }
+}
+
+
+private List<OrderItem> collectOrderItems(List<Menu> menu) {
+    List<OrderItem> items = new ArrayList<>();
+
+    while (true) {
+        int itemId = readInt("Item ID (0 to finish): ");
+
+        if (itemId == 0) {
+            break;
+        }
+
+        Menu selected = findMenuItem(menu, itemId);
+
+        if (selected == null) {
+            System.out.println("Invalid item.");
+            continue;
+        }
+
+        addOrderItem(items, selected);
+    }
+
+    return items;
+}
+
+
+
+private void addOrderItem(List<OrderItem> items, Menu selected) {
+    int quantity = readInt("Quantity: ");
+
+    try {
+        items.add(new OrderItem(selected, quantity));
+        System.out.println("Item added.");
+    } catch (IllegalArgumentException e) {
+        System.out.println(e.getMessage());
+    }
+}
+
+
+
+private Menu findMenuItem(List<Menu> menu, int itemId) {
+    for (Menu item : menu) {
+        if (item.getId() == itemId) {
+            return item;
         }
     }
+
+    return null;
+}
+
+
+
+private Order createOrder(List<OrderItem> items) {
+    System.out.println("\n1. Standard");
+    System.out.println("2. Express");
+    System.out.println("3. Scheduled");
+
+    int type = readInt("Order type: ");
+
+    switch (type) {
+        case 1:
+            return new StandardOrder(nextOrderId, items);
+
+        case 2:
+            return new ExpressOrder(nextOrderId, items, 5.0);
+
+        case 3:
+            String input = readText("Date (yyyy-MM-dd HH:mm): ");
+
+            LocalDateTime scheduled = LocalDateTime.parse(
+                    input,
+                    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
+            );
+
+            return new ScheduledOrder(
+                    nextOrderId,
+                    items,
+                    scheduled,
+                    new SystemTimeProvider()
+            );
+
+        default:
+            System.out.println("Invalid order type.");
+            return null;
+    }
+}
+
+
+
+private void validateDistance(double distance) {
+    if (distance < 0) {
+        throw new IllegalArgumentException(
+                "Distance cannot be negative."
+        );
+    }
+}
+
+
+
+private void saveOrder(
+        Order order,
+        Restaurant restaurant,
+        User customer,
+        double distance,
+        String address) {
+
+    // Validate and save before storing the calculated invoice.
+    orderService.placeOrder(order, restaurant, customer, distance, address);
+
+    double deliveryFee = pricingService.calculateDeliveryCost(distance);
+    double finalBill = pricingService.calculateFinalBill(order, distance);
+
+    orderOwners.put(order.getId(), customer.getId());
+    deliveryCosts.put(order.getId(), deliveryFee);
+    finalBills.put(order.getId(), finalBill);
+
+    nextOrderId++;
+
+    System.out.println("\nORDER PLACED SUCCESSFULLY!");
+    printOrder(order);
+}
+
+
 
     private void printOrder(Order order) {
         System.out.println("----------------------------");
